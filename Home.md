@@ -4,9 +4,7 @@ Welcome to the IML-Perception-Box wiki!
 
 - [Acknowledgments](#acknowledgments)
 - [Features](#features)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
----
+
 
 ## Acknowledgments
 
