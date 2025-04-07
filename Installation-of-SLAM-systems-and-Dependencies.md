@@ -1,5 +1,3 @@
-# Perception Box
-
 ## Table of Contents
 
 - [Acknowledgments](#acknowledgments)
