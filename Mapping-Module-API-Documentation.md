@@ -12,7 +12,9 @@ Starts the 3D semantic mapping process for the Perception Box.
 
 This function initializes the mapping process by setting up the necessary threads and starting the mapping module. 
 If semantic integration is enabled, it incorporates semantic labels into the map. Additionally, the function 
-allows for the optional integration of color information.
+allows for the optional integration of color information. Users can configure core reconstruction parameters such as voxel size, voxel block resolution, and initial number of blocks. The mapping backend is based on the VoxelBlockGrid implementation from Open3D.
+
+
 
 *Parameters*
 
@@ -20,6 +22,14 @@ allows for the optional integration of color information.
   Enables or disables semantic label integration. When True, semantic labels are processed and integrated into the map.
 - **color** *(bool, optional, default: False)*:  
   Enables or disables the integration of color information in the map.
+- **voxel_size** *(float, optional, default: 0.05)*:
+  The physical size of each voxel in meters. Smaller voxels increase reconstruction detail but require more memory.
+- **res** *(int, optional, default: 8)*:
+  Resolution of each voxel block. Each block contains res³ voxels.
+- **initial_num_blocks** *(int, optional, default: 17500)*:
+  Initial number of voxel blocks to allocate memory for in the VoxelBlockGrid. Can be tuned based on expected map size and available memory.
+
+
 
 **Returns**
 
