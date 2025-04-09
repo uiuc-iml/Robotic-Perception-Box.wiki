@@ -1,4 +1,3 @@
-# ONNX Wrapper Development Guidelines for Perception Box
 
 This document outlines requirements and best practices for converting your semantic segmentation models into ONNX format for deployment on the Perception Box. The primary goal is to enable consistent inference using ONNX Runtime, independent of Python preprocessing pipelines.
 
