@@ -47,10 +47,10 @@ print(status)  # Output: "Task started" or "Task is already running"
 
 *Additional Notes*
 
-This function initializes a semantic segmentation model if integrate_semantics is True.
+- This function initializes a semantic segmentation model if integrate_semantics is True.
 The reconstruction parameters such as depth_scale, depth_max, res, voxel_size, and n_labels can be specified in the yaml file.
-
-Two threads are started - One handles input for frame data from the SLAM module and the other executes the mapping process
+-The number of voxel blocks (initial_num_blocks) sets the initial memory allocation. If the grid fills up during mapping, the system may attempt to double the number of allocated blocks, which increases memory usage. Plan accordingly based on GPU or system constraints.
+- Two threads are started - One handles input for frame data from the SLAM module and the other executes the mapping process.
 
 ---
 
