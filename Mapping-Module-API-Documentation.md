@@ -2,7 +2,7 @@
 
 ### `start_mapping`
 ```py
-start_mapping(integrate_semantics=True, color=False)
+start_mapping(integrate_semantics=True, color=False, voxel_size=0.05, res=8, initial_num_blocks=17500)
 ```
 
 
