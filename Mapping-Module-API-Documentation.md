@@ -36,7 +36,7 @@ print(response)
 *Additional Notes*
 
 - The model is stored in the `onnx_models/` folder. If this directory doesn’t exist, it is created automatically.
-- After loading, the model can be used in `start_mapping(onnx_model_name="esanet_preproc")`.
+- After loading, the model can be used in `start_mapping(onnx_model_name="esanet")`.
 
 ---
 
