@@ -105,6 +105,7 @@ print(response)  # Output: "Model 'esanet_preproc' deleted." or "Model 'esanet_p
 - This operation is irreversible. Use with caution.
 - If the specified model does not exist, an appropriate message is returned.
 
+---
 
 ### `start_mapping`
 ```py
