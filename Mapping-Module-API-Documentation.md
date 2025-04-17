@@ -35,7 +35,7 @@ print(response)
 
 *Additional Notes*
 
-- The model is stored in the `onnx_models/` folder. If this directory doesn’t exist, it is created automatically.
+- Please refer to the ONNX segmentation model transfer documentation for more information about making .onnx files for your segmentation models.
 - After loading, the model can be used in `start_mapping(onnx_model_name="esanet")`.
 
 ---
