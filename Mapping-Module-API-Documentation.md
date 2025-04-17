@@ -2,7 +2,7 @@
 
 ### `start_mapping`
 ```py
-start_mapping(integrate_semantics=True, color=False, voxel_size=0.05, res=8, initial_num_blocks=17500)
+start_mapping(integrate_semantics=True, color=False, voxel_size=0.05, res=8, initial_num_blocks=17500, onnx_model_name=None)
 ```
 
 
@@ -28,6 +28,8 @@ allows for the optional integration of color information. Users can configure co
   Resolution of each voxel block. Each block contains res³ voxels.
 - **initial_num_blocks** *(int, optional, default: 17500)*:
   Initial number of voxel blocks to allocate memory for in the VoxelBlockGrid. Can be tuned based on expected map size and available memory.
+- **onnx_model_name** *(str, optional, default: None)*:
+  Name of the ONNX model you want to use for semantic segmentation. Make sure to load and name the model beforehand using 'load_onnx_model()'.
 
 
 
