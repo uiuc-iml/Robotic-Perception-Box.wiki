@@ -1,5 +1,111 @@
 ## Function Reference
 
+### `load_segmentation_model`
+```py
+load_segmentation_model(name, binary_data)
+```
+
+Loads a user-specified ONNX segmentation model into the Perception Box for future use.
+
+*Description*
+
+This function allows users to upload and register a custom semantic segmentation model in ONNX format. The model is stored under the name provided, and validated to ensure it can be loaded correctly using ONNX Runtime. The model is saved to the `onnx_models/` directory as `<name>.onnx`.
+
+*Parameters*
+
+- **name** *(str)*:  
+  The name to save the model under. This name will be used later to reference the model during mapping.
+- **binary_data** *(Binary)*:  
+  A binary-encoded ONNX file, typically sent using `xmlrpc.client.Binary(open("model.onnx", "rb").read())`.
+
+**Returns**
+
+- **str**: A message indicating whether the model was saved and loaded successfully.
+
+**Example Usage**
+
+```py
+import xmlrpc.client
+perception_box = xmlrpc.client.ServerProxy("http://10.192.142.59:5001")
+with open("esanet_with_preproc.onnx", "rb") as f:
+    model_binary = xmlrpc.client.Binary(f.read())
+response = perception_box.load_segmentation_model("esanet_preproc", model_binary)
+print(response)
+```
+
+*Additional Notes*
+
+- The model is stored in the `onnx_models/` folder. If this directory doesn’t exist, it is created automatically.
+- After loading, the model can be used in `start_mapping(onnx_model_name="esanet_preproc")`.
+
+---
+
+### `list_onnx_models`
+```py
+list_onnx_models()
+```
+
+Lists all ONNX segmentation models currently available in the Perception Box.
+
+*Description*
+
+This function returns a list of all user-loaded ONNX model names stored in the `onnx_models/` directory. These models can be referenced by name when starting a mapping session with semantic integration.
+
+*Parameters*
+
+_None_
+
+**Returns**
+
+- **list of str**: Model names (excluding the `.onnx` extension).
+
+**Example Usage**
+
+```py
+models = perception_box.list_onnx_models()
+print(models)  # Output: ['esanet_preproc', 'deeplabv3', ...]
+```
+
+*Additional Notes*
+
+- If no models are present, the returned list will be empty.
+- Only files ending with `.onnx` are included.
+
+---
+
+### `delete_onnx_model`
+```py
+delete_onnx_model(name)
+```
+
+Deletes an ONNX segmentation model previously stored on the Perception Box.
+
+*Description*
+
+This function deletes the model file named `<name>.onnx` from the `onnx_models/` folder. This is useful for cleaning up unused models or replacing outdated ones.
+
+*Parameters*
+
+- **name** *(str)*:  
+  The name of the model to delete (without `.onnx` extension).
+
+**Returns**
+
+- **str**: A status message indicating whether the model was deleted or not found.
+
+**Example Usage**
+
+```py
+response = perception_box.delete_onnx_model("esanet_preproc")
+print(response)  # Output: "Model 'esanet_preproc' deleted." or "Model 'esanet_preproc' not found."
+```
+
+*Additional Notes*
+
+- This operation is irreversible. Use with caution.
+- If the specified model does not exist, an appropriate message is returned.
+
+
 ### `start_mapping`
 ```py
 start_mapping(integrate_semantics=True, color=False, voxel_size=0.05, res=8, initial_num_blocks=17500, onnx_model_name=None)
