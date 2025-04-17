@@ -27,9 +27,9 @@ This function allows users to upload and register a custom semantic segmentation
 ```py
 import xmlrpc.client
 perception_box = xmlrpc.client.ServerProxy("http://10.192.142.59:5001")
-with open("esanet_with_preproc.onnx", "rb") as f:
+with open("esanet.onnx", "rb") as f:
     model_binary = xmlrpc.client.Binary(f.read())
-response = perception_box.load_segmentation_model("esanet_preproc", model_binary)
+response = perception_box.load_segmentation_model("esanet", model_binary)
 print(response)
 ```
 
