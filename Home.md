@@ -10,7 +10,7 @@ The **Perception Box** is an integrated SLAM and 3D semantic mapping system desi
   Performs real-time visual-inertial odometry, pose tracking, and loop closure.
 
 - **Mapping Module**  
-  Builds a 3D map from SLAM output, with optional semantic labeling and color integration.
+  Builds a dense Voxel Block Grid 3D map from SLAM poses, with optional semantic labeling and color integration.
 
 ### System Coordination
 
